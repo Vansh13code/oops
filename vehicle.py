@@ -24,7 +24,17 @@ class Vehicle:
             self.__rental_price=price
         else:
             print("inavild pricee")
+class ElectricCar(Vehicle):
+    def __init__(self,vehicle_id, model,battery_percentage,seating_capacity):
+        super().__init__(vehicle_id, model,battery_percentage)
+        self.seating_capacity=seating_capacity
+class ElectricScooter(Vehicle):
+    def __init__(self,vehicle_id, model,battery_percentage,max_speed_limit):
+        super().__init__(vehicle_id, model,battery_percentage)
+        self.max_speed_limit=max_speed_limit
     
+    
+        
     
     
 v1 = Vehicle("V101", "HYUNDAI ALCAZER", 85)
@@ -37,3 +47,9 @@ print(v1.get_rental_price())
 
 v1.set_maintance_status("UNDER MAINTENANCE")
 print(v1.get_maintance_status())
+
+car = ElectricCar("C101", "Tesla Model S", 90, 5)
+scooter = ElectricScooter("S101", "Ola S1", 80, 60)
+
+print(car.vehicle_id, car.model, car.seating_capacity)
+print(scooter.vehicle_id, scooter.model, scooter.max_speed_limit)
