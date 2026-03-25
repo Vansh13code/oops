@@ -1,10 +1,14 @@
-class Vehicle:
+from abc import ABC,abstractmethod
+class Vehicle(ABC):
     def __init__(self,vehicle_id, model,battery_percentage,):
         self.vehicle_id=vehicle_id
         self.model=model
         self.battery_percentage=battery_percentage
         self.__maintenance_status="AVAILABLE"
         self.__rental_price=0
+        @abstractmethod
+        def calculate_trip_cost (self,distance):
+            pass   
     def set_battery(self,value):
         if 0<=value<=100:
             self.battery_percentage=value
@@ -28,11 +32,17 @@ class ElectricCar(Vehicle):
     def __init__(self,vehicle_id, model,battery_percentage,seating_capacity):
         super().__init__(vehicle_id, model,battery_percentage)
         self.seating_capacity=seating_capacity
+    def calculate_trip_cost(self, distance):
+        return 5 + (0.5 * distance)
+
 class ElectricScooter(Vehicle):
     def __init__(self,vehicle_id, model,battery_percentage,max_speed_limit):
         super().__init__(vehicle_id, model,battery_percentage)
         self.max_speed_limit=max_speed_limit
-    
+    def calculate_trip_cost(self, distance):
+        return 1 + (0.15 * distance)
+
+     
     
         
     
@@ -53,3 +63,9 @@ scooter = ElectricScooter("S101", "Ola S1", 80, 60)
 
 print(car.vehicle_id, car.model, car.seating_capacity)
 print(scooter.vehicle_id, scooter.model, scooter.max_speed_limit)
+
+
+vehicles = [car, scooter]
+
+for v in vehicles:
+    print(v.calculate_trip_cost(10))
