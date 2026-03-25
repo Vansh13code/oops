@@ -136,8 +136,6 @@ class FleetManager:
         print("Under Maintenance:", maintenance)
 
 
-# ---------------- TEST ----------------
-
 v1 = Vehicle("V101", "HYUNDAI ALCAZER", 85)
 print(v1.vehicle_id, v1.model, v1.battery_percentage)
 
