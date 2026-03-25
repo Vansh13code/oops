@@ -61,8 +61,20 @@ class FleetManager:
             print("Hub:", hub)
             for v in self.fleet[hub]:
                 print(v.model)  
-    
-        
+    def search_by_hub(self, hub_name):
+        if hub_name in self.fleet:
+            print("Vehicles in", hub_name)
+            for v in self.fleet[hub_name]:
+                print(v.vehicle_id, v.model, v.battery_percentage)
+        else:
+            print("Hub not found")
+    def search_high_battery(self):
+        print("Vehicles with battery > 80%")
+
+        for hub in self.fleet:
+            for v in self.fleet[hub]:
+             if v.battery_percentage > 80:
+                    print(v.vehicle_id, v.model, v.battery_percentage)    
     
     
 v1 = Vehicle("V101", "HYUNDAI ALCAZER", 85)
@@ -100,3 +112,5 @@ car2 = ElectricCar("C101", "BMW", 80, 4)
 
 fm.add_vehicle("Airport", car1)
 fm.add_vehicle("Downtown", car2)
+fm.search_by_hub("Downtown")
+fm.search_high_battery()
