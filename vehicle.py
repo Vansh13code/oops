@@ -130,7 +130,7 @@ class FleetManager:
                 elif status == "UNDER MAINTENANCE":
                     maintenance += 1
 
-        print("\nFleet Analytics:")
+        print("Fleet Analytics:")
         print("Available:", available)
         print("On Trip:", on_trip)
         print("Under Maintenance:", maintenance)
