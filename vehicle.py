@@ -74,8 +74,26 @@ class FleetManager:
         for hub in self.fleet:
             for v in self.fleet[hub]:
              if v.battery_percentage > 80:
-                    print(v.vehicle_id, v.model, v.battery_percentage)    
-    
+                    print(v.vehicle_id, v.model, v.battery_percentage) 
+    def categorized_view(self):
+        cars = []
+        scooters = []
+
+        for hub in self.fleet:
+            for v in self.fleet[hub]:
+                if isinstance(v, ElectricCar):
+                    cars.append(v)
+                elif isinstance(v, ElectricScooter):
+                    scooters.append(v)
+
+        print("\nCars:")
+        for c in cars:
+            print(c.vehicle_id, c.model)
+
+        print("\nScooters:")
+        for s in scooters:
+            print(s.vehicle_id, s.model)   
+        
     
 v1 = Vehicle("V101", "HYUNDAI ALCAZER", 85)
 print(v1.vehicle_id, v1.model, v1.battery_percentage)
@@ -114,3 +132,4 @@ fm.add_vehicle("Airport", car1)
 fm.add_vehicle("Downtown", car2)
 fm.search_by_hub("Downtown")
 fm.search_high_battery()
+fm.categorized_view()
