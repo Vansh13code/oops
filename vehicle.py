@@ -5,6 +5,8 @@ class Vehicle:
         self.battery_percentage=battery_percentage
         self.__maintenance_status="AVAILABLE"
         self.__rental_price=0
+    def __eq__(self, other):
+        return self.vehicle_id == other.vehicle_id
     def set_battery(self,value):
         if 0<=value<=100:
             self.battery_percentage=value
@@ -39,9 +41,21 @@ class FleetManager:
     def add_hub(self, name):
         self.fleet[name] = []
 
-    def add_vehicle(self, name, vehicle):
-        self.fleet[name].append(vehicle)
+    def add_vehicle(self, hub_name, vehicle):
 
+        if hub_name in self.fleet:
+
+
+            for v in self.fleet[hub_name]:
+                if v == vehicle:
+                    print("Duplicate vehicle ID not allowed")
+                    return
+
+            self.fleet[hub_name].append(vehicle)
+            print("Vehicle added")
+
+        else:
+            print("Hub not found")
     def show(self):
         for hub in self.fleet:
             print("Hub:", hub)
@@ -71,9 +85,18 @@ print(scooter.vehicle_id, scooter.model, scooter.max_speed_limit)
 fm = FleetManager()
 
 fm.add_hub("Downtown")
+fm.add_hub("Airport")
+
+
 
 car = ElectricCar("C101", "Tesla", 90, 5)
 
 fm.add_vehicle("Downtown", car)
 
 fm.show()
+
+car1 = ElectricCar("C101", "Tesla", 90, 5)
+car2 = ElectricCar("C101", "BMW", 80, 4)
+
+fm.add_vehicle("Airport", car1)
+fm.add_vehicle("Downtown", car2)
