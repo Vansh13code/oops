@@ -32,7 +32,21 @@ class ElectricScooter(Vehicle):
     def __init__(self,vehicle_id, model,battery_percentage,max_speed_limit):
         super().__init__(vehicle_id, model,battery_percentage)
         self.max_speed_limit=max_speed_limit
-    
+class FleetManager:
+    def __init__(self):
+        self.fleet = {}
+
+    def add_hub(self, name):
+        self.fleet[name] = []
+
+    def add_vehicle(self, name, vehicle):
+        self.fleet[name].append(vehicle)
+
+    def show(self):
+        for hub in self.fleet:
+            print("Hub:", hub)
+            for v in self.fleet[hub]:
+                print(v.model)  
     
         
     
@@ -53,3 +67,13 @@ scooter = ElectricScooter("S101", "Ola S1", 80, 60)
 
 print(car.vehicle_id, car.model, car.seating_capacity)
 print(scooter.vehicle_id, scooter.model, scooter.max_speed_limit)
+
+fm = FleetManager()
+
+fm.add_hub("Downtown")
+
+car = ElectricCar("C101", "Tesla", 90, 5)
+
+fm.add_vehicle("Downtown", car)
+
+fm.show()
